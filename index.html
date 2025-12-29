@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexi Wear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CART ICON -->
+<div class="cart-icon" onclick="openCart()">🛒 <span id="cartCount">0</span></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-3d">
+    <h1 class="brand">Flexi Wear</h1>
+    <p class="tagline">Style That Moves With You</p>
+    <button class="cta" onclick="scrollToProducts()">Explore Styles</button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <h2>Categories</h2>
+  <div class="cards">
+    <div class="card" onclick="loadCategory('casual')">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990">
+      <span>Casual</span>
+    </div>
+    <div class="card" onclick="loadCategory('street')">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <span>Street</span>
+    </div>
+    <div class="card" onclick="loadCategory('formal')">
+      <img src="https://images.unsplash.com/photo-1520974735194-8e88bfc4a0e6">
+      <span>Formal</span>
+    </div>
+    <div class="card" onclick="loadCategory('gym')">
+      <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126">
+      <span>Gym</span>
+    </div>
+    <div class="card" onclick="loadCategory('fusion')">
+      <img src="https://images.unsplash.com/photo-1542060748-10c28b62716f">
+      <span>Fusion</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH & FILTER -->
+<section class="filters">
+  <input id="searchInput" placeholder="Search clothes..." oninput="applyFilters()">
+  <select id="categoryFilter" onchange="applyFilters()">
+    <option value="all">All</option>
+    <option value="casual">Casual</option>
+    <option value="street">Street</option>
+    <option value="formal">Formal</option>
+    <option value="gym">Gym</option>
+    <option value="fusion">Fusion</option>
+  </select>
+  <label>Max ₹<span id="priceValue">3000</span></label>
+  <input type="range" min="500" max="3000" step="100" value="3000"
+    id="priceFilter" oninput="updatePrice();applyFilters()">
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="slider" id="slider"></div>
+</section>
+
+<!-- PRODUCT POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-card">
+    <span class="close" onclick="closePopup()">✕</span>
+    <img id="popupImg">
+    <h2 id="popupName"></h2>
+    <p id="popupDesc"></p>
+    <h3 id="popupPrice"></h3>
+
+    <div id="colorOptions" class="colors"></div>
+    <div id="sizeOptions" class="sizes"></div>
+
+    <button onclick="buyNow()">Add to Cart</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-popup" id="cartPopup">
+  <div class="cart-card">
+    <span class="close" onclick="closeCart()">✕</span>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal">Total: ₹0</h3>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
